@@ -6,21 +6,21 @@
 <title>小智問答</title>
 <meta name="description" content="小智問答：聖經・信仰・生活・智慧問答，國度321空中團契。">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="manifest" href="manifest.webmanifest?v=v2026.1119.1730-pn1220-gn1220bc">
-<link rel="icon" href="favicon.ico?v=v2026.1119.1730-pn1220-gn1220bc" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=v2026.1119.1730-pn1220-gn1220bc">
-<link rel="apple-touch-icon" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc">
-<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png?v=v2026.1119.1730-pn1220-gn1220bc">
-<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png?v=v2026.1119.1730-pn1220-gn1220bc">
+<link rel="manifest" href="manifest.webmanifest?v=v2026.1119.1730-pn1220-gn1220bc-sp1222">
+<link rel="icon" href="favicon.ico?v=v2026.1119.1730-pn1220-gn1220bc-sp1222" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222">
+<link rel="apple-touch-icon" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小智問答">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:image" content="icon-512.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="k321gate.js?v=v2026.1119.1730-pn1220-gn1220bc"></script>
-<script src="xzplus.js?v=v2026.1119.1730-pn1220-gn1220bc" defer></script>
+<script src="k321gate.js?v=v2026.1119.1730-pn1220-gn1220bc-sp1222"></script>
+<script src="xzplus.js?v=v2026.1119.1730-pn1220-gn1220bc-sp1222" defer></script>
 </head>
 <body>
 
@@ -2051,7 +2051,7 @@ function segsOf(t){
 function ttsGet(text,gen){
  if(SP.urls[text]) return SP.urls[text];
  var waits=[700,1500],p=(function go(k){
-  return fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:(c7Voice()===C9_ID?(VOICE[LANG]||VOICE.zh):c7Voice()),rate:c7Rate(),sil:140,silc:140,sile:260,text:pre321g(text)})}).then(function(r){
+  return fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:(c7Voice()===C9_ID?(VOICE[LANG]||VOICE.zh):c7Voice()),rate:'+0%',sil:140,silc:140,sile:260,text:pre321g(text)})}).then(function(r){
    if(!r.ok) throw new Error('http '+r.status); return r.arrayBuffer();
   }).then(function(buf){ if(!buf||buf.byteLength<128) throw new Error('empty'); return URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})); })
   .catch(function(e){ if(k<waits.length&&SP.gen===gen) return new Promise(function(r){ setTimeout(r,waits[k]); }).then(function(){ return go(k+1); }); throw e; });
@@ -2090,7 +2090,7 @@ function speak(i){
    el.onended=function(){ k=me+1; play(); };
    el.onerror=function(){ if(SP.gen!==gen) return; speakFallback(i,segs,me); };
    spBoost().then(function(ok){ if(SP.gen!==gen) return; if(!ok){ speakFallback(i,segs,me); return; }
-    el.src=url; var p=el.play(); if(p&&p.catch) p.catch(function(){ if(SP.gen===gen) speakFallback(i,segs,me); }); });
+    c7Apply(el); el.src=url; c7Apply(el); var p=el.play(); if(p&&p.catch) p.catch(function(){ if(SP.gen===gen) speakFallback(i,segs,me); }); });
   },function(){ if(SP.gen===gen) speakFallback(i,segs,me); });
  }
  if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:T('title'),artist:T('felH')}); navigator.mediaSession.setActionHandler('pause',stopSpeak); navigator.mediaSession.setActionHandler('stop',stopSpeak); }catch(e){} }
@@ -2179,6 +2179,8 @@ var C7V={zh:[['zh-TW-YunJheNeural','男聲・雲哲'],['zh-TW-HsiaoChenNeural','
 function c7Voice(){ var L=C7V[LANG]||C7V.zh,v=lsGet('voice_'+LANG,''); for(var i=0;i<L.length;i++) if(L[i][0]===v) return v; return VOICE[LANG]||VOICE.zh; }
 function c7RateN(){ var r=lsGet('vrate',0); return r===-1||r===1?r:0; }
 function c7Rate(){ return ['-15%','+0%','+15%'][c7RateN()+1]; }
+/* sp1222：語速不再交給雲端合成（每個語速一份錄音很貴）：雲端固定 +0%，快慢由手機 playbackRate 調整（音調不變） */
+function c7Apply(a){ try{ var f=1+(parseInt(c7Rate(),10)||0)/100; a.defaultPlaybackRate=f; a.playbackRate=f; a.preservesPitch=true; a.webkitPreservesPitch=true; }catch(e){} }
 function c7RateMul(){ return [.82,.95,1.1][c7RateN()+1]; }
 function c7SetSec(){
  var L=C7V[LANG]||C7V.zh,cur=c7Voice(),r=c7RateN(),h='<div class="sec"><h3>'+esc(C7('vH'))+'</h3><div class="ctchips">';
@@ -2188,7 +2190,7 @@ function c7SetSec(){
 }
 function c7Try(){ if(c9On()){ c9Try(); return; }
  stopSpeak(); spUnlock(); var gen=++SP.gen,el=spEl();
- ttsGet(C7('vSample'),gen).then(function(u){ if(SP.gen!==gen) return; el.onended=null; el.src=u; var p=el.play(); if(p&&p.catch) p.catch(function(){}); },function(){ if(window.speechSynthesis){ var ut=new SpeechSynthesisUtterance(C7('vSample')); ut.rate=c7RateMul(); speechSynthesis.speak(ut); } });
+ ttsGet(C7('vSample'),gen).then(function(u){ if(SP.gen!==gen) return; el.onended=null; c7Apply(el); el.src=u; c7Apply(el); var p=el.play(); if(p&&p.catch) p.catch(function(){}); },function(){ if(window.speechSynthesis){ var ut=new SpeechSynthesisUtterance(C7('vSample')); ut.rate=c7RateMul(); speechSynthesis.speak(ut); } });
 }
 /* ---------- 節期卡片與經文卡 ---------- */
 var C7T=[['bday',['cakes','gifts']],['xmas',['gifts','scenery']],['easter',['cross','scenery']],['ny',['scenery']],['thanks',['gifts','scenery']],['care',['scenery','cross']],['mom',['scenery','gifts']],['verse',['scenery','bible','cross']]];
@@ -2290,7 +2292,7 @@ function ct7Sheet(k){ if(k==='ctcard') return c7CardHTML(); if(k==='ctwall') ret
 function ct7After(){ if(S.sheet==='ctcard'){ c7Draw(); var L=document.querySelectorAll('#sheetmask .c7f'); for(var i=0;i<L.length;i++) L[i].oninput=function(){ c7Read(); c7Draw(); }; var to=$('c7to'); if(to) to.oninput=function(){ c7Read(); c7Draw(); }; } }
 function ct7Act(a,b,i,fid,v){
  if(a==='ctvoice'){ lsSet('voice_'+LANG,v); SP.urls={}; renderSheet(); c7Try(); }
- else if(a==='ctvrate'){ lsSet('vrate',i); SP.urls={}; renderSheet(); c7Try(); }
+ else if(a==='ctvrate'){ lsSet('vrate',i); try{ if(SP.el) c7Apply(SP.el); }catch(e){} renderSheet(); c7Try(); }
  else if(a==='ctvtry') c7Try();
  else if(a==='ctcards'){ closeDrawer(); c7Open('bday'); }
  else if(a==='ctcard'){ closeSheet(); c7Open('verse',i); }
@@ -3699,7 +3701,7 @@ function c8TrHTML(){
 function c8TrSave(){ var a=$('c8me'),b=$('c8th'); if(a) lsSet('tr_me',a.value); if(b) lsSet('tr_th',b.value); }
 function c8Speak(text,voice){
  stopSpeak(); spUnlock(); var gen=++SP.gen,el=spEl();
- fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:voice,rate:c7Rate(),sil:140,silc:140,sile:260,text:pre321g(text)})}).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(buf){ if(SP.gen!==gen) return; el.onended=null; el.src=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})); var p=el.play(); if(p&&p.catch) p.catch(function(){}); }).catch(function(){ if(window.speechSynthesis){ var u=new SpeechSynthesisUtterance(text); u.lang=voice.slice(0,5); u.rate=c7RateMul(); speechSynthesis.speak(u); } });
+ fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voice:voice,rate:'+0%',sil:140,silc:140,sile:260,text:pre321g(text)})}).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(buf){ if(SP.gen!==gen) return; el.onended=null; c7Apply(el); el.src=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})); c7Apply(el); var p=el.play(); if(p&&p.catch) p.catch(function(){}); }).catch(function(){ if(window.speechSynthesis){ var u=new SpeechSynthesisUtterance(text); u.lang=voice.slice(0,5); u.rate=c7RateMul(); speechSynthesis.speak(u); } });
 }
 function c8Translate(side,text){
  text=String(text||'').trim(); if(!text) return; c8TrSave(); var d=c8TrDef(),from=c8L(side==='me'?d[0]:d[1]),to=c8L(side==='me'?d[1]:d[0]);
@@ -3768,7 +3770,7 @@ function c9Tg(m){
 }
 function c9Chunks(t){ var out=[],cur='',ss=String(t).match(/[^。！？!?\n]+[。！？!?]*|\n/g)||[t]; for(var i=0;i<ss.length;i++){ var s=ss[i].trim(); if(!s) continue; if((cur+s).length>120&&cur){ out.push(cur); cur=''; } cur+=s; } if(cur) out.push(cur); return out; }
 function c9Play(texts,gen,onDone,onFail){
- var el=spEl(),k=0,pre=null;
+ var el=spEl(),k=0,pre=null; try{ el.defaultPlaybackRate=1; el.playbackRate=1; }catch(e){}   /* 台語(外部引擎)維持原速，不沿用 Azure 語速 */
  function next(){
   if(SP.gen!==gen) return; if(k>=texts.length){ onDone(); return; }
   var me=k; if(me+1<texts.length) c9Kip(texts[me+1]).then(function(kp){ if(SP.gen===gen){ pre=new Audio(); pre.preload='auto'; pre.src=C9_HAP+encodeURIComponent(kp); } }).catch(function(){});
@@ -5675,7 +5677,7 @@ if(S.chat.length){ var sc=$('scroll'); sc.scrollTop=sc.scrollHeight; }
 
 <script>
 (function(){
-var APPVER='v2026.1119.1730-pn1220-gn1220bc',PFX='xiaozhi321-';window.APPVER=APPVER;
+var APPVER='v2026.1119.1730-pn1220-gn1220bc-sp1222',PFX='xiaozhi321-';window.APPVER=APPVER;
 if(location.search.indexOf('u=')>=0) try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
 var reg=null,pending=null;
 function lsG(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
