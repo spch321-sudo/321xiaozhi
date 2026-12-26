@@ -8,21 +8,21 @@
 <title>小智問答</title>
 <meta name="description" content="小智問答：聖經・信仰・生活・智慧問答，國度321空中團契。">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="manifest" href="manifest.webmanifest?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224">
-<link rel="icon" href="favicon.ico?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224">
-<link rel="apple-touch-icon" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224">
-<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224">
-<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224">
+<link rel="manifest" href="manifest.webmanifest?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226">
+<link rel="icon" href="favicon.ico?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226">
+<link rel="apple-touch-icon" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小智問答">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:image" content="icon-512.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="k321gate.js?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224"></script>
-<script src="xzplus.js?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224" defer></script>
+<script src="k321gate.js?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226"></script>
+<script src="xzplus.js?v=v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226" defer></script>
 </head>
 <body>
 
@@ -3428,7 +3428,7 @@ function ctPlain(msgs,title){
 }
 function ctFile(){ return String(ctTitle()||CT('appName')).replace(/[\\\/:*?"<>|\r\n\t]+/g,' ').trim().slice(0,40)||'xiaozhi'; }
 function ctShareFile(blob,name,fallback){
- try{ var f=new File([blob],name,{type:blob.type}); if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:name}).catch(function(e){ if(!e||e.name!=='AbortError') fallback(); }); return; } }catch(e){}
+ try{ var f=new File([blob],name,{type:blob.type}); if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(function(e){ if(!e||e.name!=='AbortError') fallback(); }); return; } }catch(e){}
  fallback();
 }
 function ctDownload(blob,name){ var u=URL.createObjectURL(blob),a=document.createElement('a'); a.href=u; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.parentNode&&a.parentNode.removeChild(a); },4000); setTimeout(function(){ URL.revokeObjectURL(u); },300000); toast(CT('saved')); }
@@ -5216,7 +5216,7 @@ c12NoteHTML=function(){
  return h;
 };
 function c23ShareFile(blob,name,mime,fb){
- try{ var f=new File([blob],name,{type:mime}); if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:name}).catch(function(e){ if(!e||e.name!=="AbortError") fb(); }); return true; } }catch(e){}
+ try{ var f=new File([blob],name,{type:mime}); if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(function(e){ if(!e||e.name!=="AbortError") fb(); }); return true; } }catch(e){}
  return false;
 }
 function c23Esc(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -5679,7 +5679,7 @@ if(S.chat.length){ var sc=$('scroll'); sc.scrollTop=sc.scrollHeight; }
 
 <script>
 (function(){
-var APPVER='v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224',PFX='xiaozhi321-';window.APPVER=APPVER;
+var APPVER='v2026.1119.1730-pn1220-gn1220bc-sp1222-pn1222-xc1224-sh1226',PFX='xiaozhi321-';window.APPVER=APPVER;
 if(location.search.indexOf('u=')>=0) try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
 var reg=null,pending=null;
 function lsG(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
